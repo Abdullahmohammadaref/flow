@@ -18,7 +18,7 @@ const nodeTypes: NodeTypes = {
 const LAYERS = ['libraries', 'functions', 'classes', 'decorators', 'globals'] as const
 type Layer = (typeof LAYERS)[number]
 
-function GraphInner({ raw }: { raw: RawGraph }) {
+function GraphInner({ raw, onReset }: { raw: RawGraph; onReset?: () => void }) {
   const full = useMemo(() => transformGraph(raw), [raw])
   const { fitView } = useReactFlow()
 
@@ -134,6 +134,24 @@ function GraphInner({ raw }: { raw: RawGraph }) {
           onChange={edge => searchNode(edge.target.value)}
           style={{ marginTop: 6, width: '100%', boxSizing: 'border-box' }}
         />
+        {onReset && (
+          <button
+            type="button"
+            onClick={onReset}
+            style={{
+              marginTop: 8,
+              width: '100%',
+              padding: '4px 8px',
+              fontSize: 12,
+              cursor: 'pointer',
+              border: '1px solid #cbd5e1',
+              borderRadius: 4,
+              background: '#f8fafc',
+            }}
+          >
+            Upload another project
+          </button>
+        )}
       </div>
 
       <ReactFlow
@@ -154,10 +172,10 @@ function GraphInner({ raw }: { raw: RawGraph }) {
   )
 }
 
-export default function Graph({ raw }: { raw: RawGraph }) {
+export default function Graph({ raw, onReset }: { raw: RawGraph; onReset?: () => void }) {
   return (
     <ReactFlowProvider>
-      <GraphInner raw={raw} />
+      <GraphInner raw={raw} onReset={onReset} />
     </ReactFlowProvider>
   )
 }

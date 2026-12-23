@@ -1,6 +1,13 @@
+import os
 import pickle
 import pandas
 from dataset_builder import extract_features
+
+MODEL_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "ml_models",
+    "logistic_regression_classifier.pkl",
+)
 
 
 def predict_files_roles(analyzed_project_graph):
@@ -8,7 +15,7 @@ def predict_files_roles(analyzed_project_graph):
     :param: analyzed networkx project graph
     :return: analyzed networkx project graph with predicted file roles
     """
-    with open("ml_models/logistic_regression_classifier.pkl", "rb") as pkl_file:
+    with open(MODEL_PATH, "rb") as pkl_file:
         random_forest_classifier_pipeline = pickle.load(pkl_file)
 
     for node_name, node_data in analyzed_project_graph.nodes(data=True):

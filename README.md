@@ -1,3 +1,12 @@
+---
+title: Flow
+emoji: 🕸️
+colorFrom: slate
+colorTo: gray
+sdk: docker
+app_port: 7860
+---
+
 # Flow
 
 ## Overview
