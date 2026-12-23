@@ -12,7 +12,7 @@ import seaborn
 import matplotlib.pyplot as plt
 
 
-def stratify_and_balance_dataset(dataframe: pandas.DataFrame = pandas.read_csv("dataset_files/dataset.csv"), target_column: str = "file_role", unique_group_column: str = "repository_url", max_repository_percentage: float = 0.4, sample_size_multiplier: int = 3, random_state: int = 20, output_dataframe_name: str = "stratified_and_balanced_dataset.csv"):
+def stratify_and_balance_dataset(dataframe: pandas.DataFrame | None = None, target_column: str = "file_role", unique_group_column: str = "repository_url", max_repository_percentage: float = 0.4, sample_size_multiplier: int = 3, random_state: int = 20, output_dataframe_name: str = "stratified_and_balanced_dataset.csv"):
     """
     Addresses class imbalance domain leakage with:
     1- Stratifying:
@@ -30,6 +30,9 @@ def stratify_and_balance_dataset(dataframe: pandas.DataFrame = pandas.read_csv("
     :param output_dataframe_name: Output dataframe name
     :return: A stratified and balanced pandas dataframe.
     """
+    if dataframe is None:
+        dataframe = pandas.read_csv("dataset_files/dataset.csv")
+
     # Calculate the target class cap
     target_class_cap = int(dataframe[target_column].value_counts().min() * sample_size_multiplier)
     # Calculate the group rows cap
@@ -61,10 +64,13 @@ def stratify_and_balance_dataset(dataframe: pandas.DataFrame = pandas.read_csv("
 
     return stratified_and_balanced_dataframe
 
-def train_model(dataframe: pandas.DataFrame = pandas.read_csv("dataset_files/dataset.csv")):
+def train_model(dataframe: pandas.DataFrame | None = None):
     """
     A Machine learning pipeline to train a classification RandomForestClassifier model to predict file roles accurately then Saves train data in .pickle file.
     """
+    if dataframe is None:
+        dataframe = pandas.read_csv("dataset_files/dataset.csv")
+
     # Data processing and splitting
 
     # Drop null rows with no labeled file_role

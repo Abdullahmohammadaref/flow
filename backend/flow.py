@@ -9,7 +9,6 @@ from code_analyzer import CodeAnalyzer
 from graph_builder import build_graph
 from graph_analyzer import GraphAnalyzer
 from dataset_builder import DatasetBuilder
-from model_trainer import train_model
 
 from file_role_predictor import predict_files_roles
 import networkx
@@ -152,6 +151,7 @@ def analyze(project_zip_folder_bytes: bytes):
 def main():
      if len(sys.argv) > 1:
         if sys.argv[1].lower() == "train":
+            from model_trainer import train_model
             train_model()
             print("Model trained successfully")
         elif sys.argv[1].lower() == "build":
