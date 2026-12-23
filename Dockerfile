@@ -13,6 +13,9 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
+ENV MPLBACKEND=Agg
+ENV PYTHONUNBUFFERED=1
+
 COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
@@ -22,4 +25,4 @@ COPY --from=frontend-builder /frontend/dist ./static_dist
 
 EXPOSE 7860
 
-CMD ["sh", "-c", "exec gunicorn app:app --bind 0.0.0.0:${PORT:-7860} --workers 1 --threads 4 --timeout 120"]
+CMD ["sh", "-c", "exec gunicorn app:app --bind 0.0.0.0:${PORT:-7860} --workers 1 --threads 4 --timeout 120 --access-logfile - --error-logfile - --capture-output"]

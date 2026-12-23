@@ -212,6 +212,7 @@ def analyze_upload():
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
     except Exception:
+        app.logger.exception("Failed to analyze uploaded zip project")
         return jsonify({"error": "Failed to analyze the uploaded project."}), 500
 
 
@@ -283,6 +284,7 @@ def analyze_github():
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
     except Exception:
+        app.logger.exception("Failed to analyze GitHub repository: %s", raw_url)
         return jsonify({"error": "Failed to analyze the GitHub repository."}), 500
 
 
@@ -295,6 +297,7 @@ def analyze_sample():
             _sample_graph_cache = analyze(sample_zip_bytes)
         return jsonify(_sample_graph_cache), 200
     except Exception:
+        app.logger.exception("Failed to analyze bundled sample project")
         return jsonify({"error": "Failed to analyze the sample project."}), 500
 
 
