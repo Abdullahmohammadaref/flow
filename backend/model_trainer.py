@@ -1,4 +1,5 @@
 import pandas
+import numpy
 from sklearn.compose import ColumnTransformer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import classification_report, confusion_matrix
@@ -170,7 +171,7 @@ def train_model(dataframe: pandas.DataFrame = pandas.read_csv("dataset_files/dat
 
         ## plot feature importances and save it as a png file.
         if hasattr(classifier_step, "feature_importances_") or hasattr(classifier_step, "coef_"):
-            features_importances = classifier_step.feature_importances_ if hasattr(classifier_step, "feature_importances_") else classifier_step.coef_[0]
+            features_importances = classifier_step.feature_importances_ if hasattr(classifier_step, "feature_importances_") else numpy.mean(numpy.abs(classifier_step.coef_), axis=0)
 
             clean_named_features = []
             for feature in features:
@@ -189,6 +190,7 @@ def train_model(dataframe: pandas.DataFrame = pandas.read_csv("dataset_files/dat
             plt.yticks(fontsize=10)
             plt.savefig(f"plots/{model}_feature_importances.png", dpi=300, bbox_inches='tight')
             plt.close()
+            print(features_dataframe.to_string(index=False))
 
         ## Classification report
         test_data_targets_prediction_results = grid_search.predict(test_data_features)
