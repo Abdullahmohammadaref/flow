@@ -153,6 +153,36 @@ Note: Each represents a python file with its features
 
 ## Architecture
 
+```mermaid
+flowchart TB
+  subgraph training["Offline dataset and model training"]
+    repos["repositories.csv<br/>Selected repositories"]
+    dataset_builder["dataset_builder.py<br/>Scrapes repositories; bypasses flow.py"]
+    shared_analysis["Shared analysis stages<br/>code_analyzer.py → graph_builder.py → graph_analyzer.py"]
+    dataset["dataset.csv<br/>Extracted features"]
+    trainer["model_trainer.py<br/>Trains classifier models"]
+    artifacts["Model artifacts (.pkl)<br/>logistic_regression_classifier.pkl"]
+
+    repos --> dataset_builder --> shared_analysis --> dataset --> trainer --> artifacts
+  end
+
+  subgraph runtime["Runtime analysis and graph explorer"]
+    archive["Zipped Python project<br/>.zip → bytes → .py"]
+    flow["flow.py<br/>Parses files with ast"]
+    code_analyzer["code_analyzer.py<br/>CodeAnalyzer (ast.NodeVisitor)"]
+    graph_builder["graph_builder.py<br/>build_graph(); NetworkX labels"]
+    graph_analyzer["graph_analyzer.py<br/>SCCs, entry points, BFS and DFS order"]
+    predictor["file_role_predictor.py<br/>Loads .pkl; confidence under 55% → Other"]
+    api["Flask API<br/>GET /graph returns JSON"]
+    ui["React and TypeScript UI<br/>React Flow and d3-force"]
+
+    archive --> flow --> code_analyzer --> graph_builder --> graph_analyzer --> predictor --> api --> ui
+  end
+
+  shared_analysis -. "Reuses these analysis stages" .-> code_analyzer
+  artifacts -. "Loaded by" .-> predictor
+```
+
 The application process starts with `flow.py` which forwards data by calling functions from different files in the correct order:
 1. `flow.py` takes a project zip file then:
    - converts it to bytes format (if it's not already)
